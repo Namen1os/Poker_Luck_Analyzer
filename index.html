@@ -1,212 +1,77 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Поддержать автора и развитие программ</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<div class="donation-methods">
 
-    body {
-      margin: 0;
-      padding: 32px 16px;
-      background-color: #f4f5f7;
-      color: #111827;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.5;
-    }
+  <!-- ========== 1. Wallet of Satoshi ========== -->
+  <div class="method-card">
+    <h3>⚡ Wallet of Satoshi (Lightning)</h3>
+    <p class="method-desc">
+      Отправьте любую сумму через Lightning Network.
+    </p>
+    <div class="address-box">
+      <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/wos.png" width="150" height="150" alt="QR-код — namen1osС@bringin.xyz" />
+      <code>puzzledlumber565@walletofsatoshi.com</code>
+      <button onclick="navigator.clipboard.writeText('puzzledlumber565@walletofsatoshi.com')">Копировать</button>
+    </div>
+    <p class="method-note">
+      💡 Как отправить: откройте любой Lightning-кошелёк (Wallet of Satoshi, Phoenix, Breez и др.), вставьте адрес выше, укажите сумму и отправьте.
+    </p>
+  </div>
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
+  <!-- ========== 2. Bringin（$20） ========== -->
+  <div class="method-card">
+    <h3>🏦 Bringin (банковский перевод в евро, от ~20 €)</h3>
+    <p class="method-desc">
+      Отправьте от <strong>~20 €</strong> (эквивалент в сатоши) через Lightning. Средства автоматически конвертируются в евро и поступают на мой счёт в Европе.
+    </p>
+    <div class="address-box">
+      <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/bringin.png" width="150" height="150" alt="QR-код — namen1osС@bringin.xyz" />
+      <code>namen1osС@bringin.xyz</code>
+      <button onclick="navigator.clipboard.writeText('namen1osС@bringin.xyz')">Копировать</button>
 
-    .page-header {
-      background-color: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 20px 24px;
-      margin-bottom: 16px;
-    }
+    </div>
+    <p class="method-note">
+      ⚠️ Стандартный режим Bringin имеет минимальную сумму около <strong>20 €</strong> из-за ограничений партнёров по обмену. Для сумм менее 20 € используйте вариант ниже.
+    </p>
+  </div>
 
-    .page-title {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 600;
-      color: #111827;
-    }
+  <!-- ========== 3. Bringin POS ========== -->
+  <div class="method-card">
+    <h3>🔹 Bringin（POS-режим, от ~0,01 € / 20 сатоши）</h3>
+    <p class="method-desc">
+      Это <strong>специальный режим</strong> Bringin для микроплатежей. Минимальная сумма снижена до <strong>20 сатоши (примерно 0,01 €)</strong>.
+    </p>
 
-    .section-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      background-color: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 20px 24px;
-      margin-bottom: 14px;
-    }
+    <p class="method-note">
+      <strong>⚠️ Внимание: это работает НЕ автоматически.</strong><br>
+      Обычное сканирование QR-кода или копирование адреса <code>@bringin.xyz</code> <strong>не активирует</strong> POS-режим. Ваш кошелёк должен явно передать параметр <code>pos=true</code> при запросе счёта — это поддерживают далеко не все Lightning-кошельки.
+    </p>
 
-    .section-info {
-      flex: 1;
-      min-width: 0;
-    }
+    <p class="method-desc">
+      <strong>Если вы хотите отправить небольшую сумму и ваш кошелёк поддерживает POS-режим</strong>, используйте эту ссылку (скопируйте и вставьте в кошелёк, если он поддерживает LNURL):
+    </p>
+    <div class="address-box small">
+      <code>https://bringin.xyz/.well-known/lnurlp/namen1os?pos=true</code>
+      <button onclick="navigator.clipboard.writeText('https://bringin.xyz/.well-known/lnurlp/namen1os?pos=true')">Копировать</button>
+    </div>
 
-    .section-title {
-      margin: 0 0 10px 0;
-      font-size: 18px;
-      font-weight: 600;
-      color: #111827;
-    }
+    <p class="method-note">
+      <strong>Как это работает:</strong><br>
+      • Внутри Bringin POS-режим снижает минимальную сумму с ~22 000 сатоши (стандарт) до <strong>20 сатоши</strong>[citation:3][citation:6].<br>
+      • Но ваш кошелёк должен уметь обрабатывать эту POS-ссылку или вручную включать режим микроплатежей.<br>
+      • Если после вставки ссылки кошелёк выдаёт ошибку — значит, он не поддерживает POS-режим. В этом случае используйте <strong>Wallet of Satoshi</strong> (блок 1) или отправьте сумму от 20 € через стандартный Bringin (блок 2).
+    </p>
+  </div>
 
-    .section-link-label {
-      display: block;
-      font-size: 13px;
-      color: #4b5563;
-      margin-bottom: 4px;
-    }
+</div>
 
-    .section-link {
-      display: inline-block;
-      color: #0969da;
-      text-decoration: underline;
-      word-break: break-all;
-      font-size: 15px;
-    }
-
-    .section-qr {
-      flex: 0 0 132px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .qr-box {
-      width: 120px;
-      height: 120px;
-      border: 1px solid #9ca3af;
-      background-color: #f9fafb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .qr-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .qr-caption {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #4b5563;
-    }
-
-    @media (max-width: 600px) {
-      .section-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .section-qr {
-        flex: none;
-        align-items: flex-start;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <header class="page-header">
-      <h1 class="page-title" allign="center">Поддержать автора и развитие программ</h1>
-    </header>
-
-    <!-- Раздел 1 -->
-    <section class="section-row">
-      <div class="section-info">
-        <h2 class="section-title">Название раздела 1</h2>
-        <span class="section-link-label">Ссылка:</span>
-        <a class="section-link" href="https://example.com/direction-1" target="_blank" rel="noopener noreferrer">https://example.com/direction-1</a>
-      </div>
-      <div class="section-qr">
-        <div class="qr-box">
-          <!-- Замените src на путь к картинке QR-кода для раздела 1, например: qr/qr-1.png -->
-          <img src="" alt="QR-код — Название раздела 1" />
-        </div>
-        <span class="qr-caption">QR-код</span>
-      </div>
-    </section>
-
-    <!-- Раздел 2 -->
-    <section class="section-row">
-      <div class="section-info">
-        <h2 class="section-title">Название раздела 2</h2>
-        <span class="section-link-label">Ссылка:</span>
-        <a class="section-link" href="https://example.com/direction-2" target="_blank" rel="noopener noreferrer">https://example.com/direction-2</a>
-      </div>
-      <div class="section-qr">
-        <div class="qr-box">
-          <!-- Замените src на путь к картинке QR-кода для раздела 2, например: qr/qr-2.png -->
-          <img src="" alt="QR-код — Название раздела 2" />
-        </div>
-        <span class="qr-caption">QR-код</span>
-      </div>
-    </section>
-
-    <!-- Раздел 3 -->
-    <section class="section-row">
-      <div class="section-info">
-        <h2 class="section-title">Название раздела 3</h2>
-        <span class="section-link-label">Ссылка:</span>
-        <a class="section-link" href="https://example.com/direction-3" target="_blank" rel="noopener noreferrer">https://example.com/direction-3</a>
-      </div>
-      <div class="section-qr">
-        <div class="qr-box">
-          <!-- Замените src на путь к картинке QR-кода для раздела 3, например: qr/qr-3.png -->
-          <img src="" alt="QR-код — Название раздела 3" />
-        </div>
-        <span class="qr-caption">QR-код</span>
-      </div>
-    </section>
-
-    <!-- Раздел 4 -->
-    <section class="section-row">
-      <div class="section-info">
-        <h2 class="section-title">Название раздела 4</h2>
-        <span class="section-link-label">Ссылка:</span>
-        <a class="section-link" href="https://example.com/direction-4" target="_blank" rel="noopener noreferrer">https://example.com/direction-4</a>
-      </div>
-      <div class="section-qr">
-        <div class="qr-box">
-          <!-- Замените src на путь к картинке QR-кода для раздела 4, например: qr/qr-4.png -->
-          <img src="" alt="QR-код — Название раздела 4" />
-        </div>
-        <span class="qr-caption">QR-код</span>
-      </div>
-    </section>
-
-    <!-- Раздел 5 -->
-    <section class="section-row">
-      <div class="section-info">
-        <h2 class="section-title">Название раздела 5</h2>
-        <span class="section-link-label">Ссылка:</span>
-        <a class="section-link" href="https://example.com/direction-5" target="_blank" rel="noopener noreferrer">https://example.com/direction-5</a>
-      </div>
-      <div class="section-qr">
-        <div class="qr-box">
-          <!-- Замените src на путь к картинке QR-кода для раздела 5, например: qr/qr-5.png -->
-          <img src="" alt="QR-код — Название раздела 5" />
-        </div>
-        <span class="qr-caption">QR-код</span>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
+<style>
+  .donation-methods { max-width: 680px; margin: 2rem auto; font-family: system-ui, sans-serif; }
+  .method-card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; background: #fafafa; }
+  .method-card h3 { margin-top: 0; font-size: 1.15rem; }
+  .method-desc { color: #333; line-height: 1.6; }
+  .method-note { font-size: 0.9rem; color: #555; background: #f0f0f0; padding: 0.7rem 0.9rem; border-radius: 6px; margin-top: 0.8rem; line-height: 1.5; }
+  .address-box { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0.8rem 0; flex-wrap: wrap; }
+  .address-box.small code { font-size: 0.8rem; }
+  .address-box code { flex: 1; word-break: break-all; font-size: 0.9rem; }
+  .address-box button { background: #2563eb; color: white; border: none; padding: 0.4rem 0.9rem; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+  .address-box button:hover { background: #1d4ed8; }
+</style>
