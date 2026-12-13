@@ -1,77 +1,304 @@
-<div class="donation-methods">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poker Luck Analyzer — поддержать проект</title>
+  <meta name="description" content="Добровольная поддержка бесплатной программы Poker Luck Analyzer. Приём донатов через Bitcoin Lightning Network." />
+  <style>
+    /* ===== Базовые стили ===== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-  <!-- ========== 1. Wallet of Satoshi ========== -->
-  <div class="method-card">
-    <h3>⚡ Wallet of Satoshi (Lightning)</h3>
-    <p class="method-desc">
-      Отправьте любую сумму через Lightning Network.
-    </p>
-    <div class="address-box">
-      <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/wos.png" width="150" height="150" alt="QR-код — namen1osС@bringin.xyz" />
-      <code>puzzledlumber565@walletofsatoshi.com</code>
-      <button onclick="navigator.clipboard.writeText('puzzledlumber565@walletofsatoshi.com')">Копировать</button>
-    </div>
-    <p class="method-note">
-      💡 Как отправить: откройте любой Lightning-кошелёк (Wallet of Satoshi, Phoenix, Breez и др.), вставьте адрес выше, укажите сумму и отправьте.
-    </p>
-  </div>
+    /* ===== Шапка ===== */
+    .site-header {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #fff;
+      padding: 3rem 1.25rem 2.5rem;
+      text-align: center;
+    }
+    .site-header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .site-header p {
+      margin: 0;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
 
-  <!-- ========== 2. Bringin（$20） ========== -->
-  <div class="method-card">
-    <h3>🏦 Bringin (банковский перевод в евро, от ~20 €)</h3>
-    <p class="method-desc">
-      Отправьте от <strong>~20 €</strong> (эквивалент в сатоши) через Lightning. Средства автоматически конвертируются в евро и поступают на мой счёт в Европе.
-    </p>
-    <div class="address-box">
-      <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/bringin.png" width="150" height="150" alt="QR-код — namen1osС@bringin.xyz" />
-      <code>namen1osС@bringin.xyz</code>
-      <button onclick="navigator.clipboard.writeText('namen1osС@bringin.xyz')">Копировать</button>
+    /* ===== Контейнер ===== */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    main { padding: 2.5rem 0 3rem; }
 
-    </div>
-    <p class="method-note">
-      ⚠️ Стандартный режим Bringin имеет минимальную сумму около <strong>20 €</strong> из-за ограничений партнёров по обмену. Для сумм менее 20 € используйте вариант ниже.
-    </p>
-  </div>
+    /* ===== Вступление ===== */
+    .intro {
+      background: #fff;
+      border: 1px solid #e5e5e7;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .intro h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+    }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
 
-  <!-- ========== 3. Bringin POS ========== -->
-  <div class="method-card">
-    <h3>🔹 Bringin（POS-режим, от ~0,01 € / 20 сатоши）</h3>
-    <p class="method-desc">
-      Это <strong>специальный режим</strong> Bringin для микроплатежей. Минимальная сумма снижена до <strong>20 сатоши (примерно 0,01 €)</strong>.
-    </p>
+    /* ===== Карточки методов ===== */
+    .donation-methods { display: flex; flex-direction: column; gap: 1.25rem; }
+    .method-card {
+      background: #fff;
+      border: 1px solid #e5e5e7;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+    }
+    .method-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .method-desc { color: #333; margin: 0 0 0.75rem; }
+    .method-note {
+      font-size: 0.9rem;
+      color: #555;
+      background: #f0f0f3;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.9rem;
+      line-height: 1.55;
+    }
+    .method-note code {
+      background: #e2e2e8;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
 
-    <p class="method-note">
-      <strong>⚠️ Внимание: это работает НЕ автоматически.</strong><br>
-      Обычное сканирование QR-кода или копирование адреса <code>@bringin.xyz</code> <strong>не активирует</strong> POS-режим. Ваш кошелёк должен явно передать параметр <code>pos=true</code> при запросе счёта — это поддерживают далеко не все Lightning-кошельки.
-    </p>
+    /* ===== Блок адреса + QR ===== */
+    .address-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #fafafa;
+      border: 1px solid #d4d4d8;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+    .address-box img {
+      width: 160px;
+      height: 160px;
+      max-width: 100%;
+      border-radius: 6px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .address-box .addr-content {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .address-box code {
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #1d1d1f;
+    }
+    .address-box.small code { font-size: 0.78rem; }
 
-    <p class="method-desc">
-      <strong>Если вы хотите отправить небольшую сумму и ваш кошелёк поддерживает POS-режим</strong>, используйте эту ссылку (скопируйте и вставьте в кошелёк, если он поддерживает LNURL):
-    </p>
-    <div class="address-box small">
-      <code>https://bringin.xyz/.well-known/lnurlp/namen1os?pos=true</code>
-      <button onclick="navigator.clipboard.writeText('https://bringin.xyz/.well-known/lnurlp/namen1os?pos=true')">Копировать</button>
-    </div>
+    .copy-btn {
+      align-self: flex-start;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #1d4ed8; }
+    .copy-btn:active { transform: translateY(1px); }
+    .copy-btn.copied { background: #16a34a; }
 
-    <p class="method-note">
-      <strong>Как это работает:</strong><br>
-      • Внутри Bringin POS-режим снижает минимальную сумму с ~22 000 сатоши (стандарт) до <strong>20 сатоши</strong>[citation:3][citation:6].<br>
-      • Но ваш кошелёк должен уметь обрабатывать эту POS-ссылку или вручную включать режим микроплатежей.<br>
-      • Если после вставки ссылки кошелёк выдаёт ошибку — значит, он не поддерживает POS-режим. В этом случае используйте <strong>Wallet of Satoshi</strong> (блок 1) или отправьте сумму от 20 € через стандартный Bringin (блок 2).
-    </p>
-  </div>
+    /* ===== Футер ===== */
+    .site-footer {
+      background: #1e293b;
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    .site-footer p { margin: 0.25rem 0; }
+    .site-footer a { color: #cbd5e1; }
 
-</div>
+    /* ===== Адаптив ===== */
+    @media (max-width: 520px) {
+      .address-box { flex-direction: column; align-items: stretch; }
+      .address-box img { margin: 0 auto; }
+      .copy-btn { align-self: stretch; text-align: center; }
+      .method-card, .intro { padding: 1.25rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
 
-<style>
-  .donation-methods { max-width: 680px; margin: 2rem auto; font-family: system-ui, sans-serif; }
-  .method-card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; background: #fafafa; }
-  .method-card h3 { margin-top: 0; font-size: 1.15rem; }
-  .method-desc { color: #333; line-height: 1.6; }
-  .method-note { font-size: 0.9rem; color: #555; background: #f0f0f0; padding: 0.7rem 0.9rem; border-radius: 6px; margin-top: 0.8rem; line-height: 1.5; }
-  .address-box { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0.8rem 0; flex-wrap: wrap; }
-  .address-box.small code { font-size: 0.8rem; }
-  .address-box code { flex: 1; word-break: break-all; font-size: 0.9rem; }
-  .address-box button { background: #2563eb; color: white; border: none; padding: 0.4rem 0.9rem; border-radius: 4px; cursor: pointer; white-space: nowrap; }
-  .address-box button:hover { background: #1d4ed8; }
-</style>
+  <!-- ===== Шапка ===== -->
+  <header class="site-header">
+    <h1>Poker Luck Analyzer</h1>
+    <p>Бесплатная программа для анализа игры. Поддержите разработку добровольным взносом.</p>
+  </header>
+
+  <!-- ===== Основной контент ===== -->
+  <main class="container">
+
+    <section class="intro">
+      <h2>Зачем это нужно</h2>
+      <p>Программа бесплатная и такой останется. Донаты идут на оплату хостинга, тестирование, мелкие технические расходы и стимул продолжать развитие.</p>
+      <p>Все платежи — <strong>добровольные</strong>. Никакой подписки, никаких обязательств. Отправить можно любую сумму — вплоть до нескольких центов.</p>
+    </section>
+
+    <section class="donation-methods">
+
+      <!-- ===== 1. Wallet of Satoshi ===== -->
+      <div class="method-card">
+        <h3>⚡ Wallet of Satoshi (Lightning)</h3>
+        <p class="method-desc">
+          Отправьте любую сумму через Lightning Network. Подходит для небольших донатов — комиссия минимальна.
+        </p>
+        <div class="address-box">
+          <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/wos.png"
+               alt="QR-код Lightning-адреса Wallet of Satoshi" />
+          <div class="addr-content">
+            <code>puzzledlumber565@walletofsatoshi.com</code>
+            <button type="button" class="copy-btn" data-copy="puzzledlumber565@walletofsatoshi.com">Копировать</button>
+          </div>
+        </div>
+        <p class="method-note">
+          💡 Как отправить: откройте любой Lightning-кошелёк (Wallet of Satoshi, Phoenix, Breez и др.), вставьте адрес выше, укажите сумму и отправьте.
+        </p>
+      </div>
+
+      <!-- ===== 2. Bringin — стандартный режим ===== -->
+      <div class="method-card">
+        <h3>🏦 Bringin (банковский перевод в евро, от ~20 €)</h3>
+        <p class="method-desc">
+          Отправьте от <strong>~20 €</strong> (эквивалент в сатоши) через Lightning. Средства автоматически конвертируются в евро и поступают на мой счёт в Европе.
+        </p>
+        <div class="address-box">
+          <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/bringin.png"
+               alt="QR-код Lightning-адреса Bringin" />
+          <div class="addr-content">
+            <code>namen1os@bringin.xyz</code>
+            <button type="button" class="copy-btn" data-copy="namen1os@bringin.xyz">Копировать</button>
+          </div>
+        </div>
+        <p class="method-note">
+          ⚠️ Стандартный режим Bringin имеет минимальную сумму около <strong>20 €</strong> из-за ограничений партнёров по обмену. Для сумм менее 20 € используйте вариант ниже.
+        </p>
+      </div>
+
+      <!-- ===== 3. Bringin — POS-режим ===== -->
+      <div class="method-card">
+        <h3>🔹 Bringin (POS-режим, от ~0,01 € / 20 сатоши)</h3>
+        <p class="method-desc">
+          Это <strong>специальный режим</strong> Bringin для микроплатежей. Минимальная сумма снижена до <strong>20 сатоши (примерно 0,01 €)</strong>.
+        </p>
+
+        <p class="method-note">
+          <strong>⚠️ Внимание: это работает НЕ автоматически.</strong><br />
+          Обычное сканирование QR-кода или копирование адреса <code>@bringin.xyz</code> <strong>не активирует</strong> POS-режим. Ваш кошелёк должен явно передать параметр <code>pos=true</code> при запросе счёта — это поддерживают далеко не все Lightning-кошельки.
+        </p>
+
+        <p class="method-desc">
+          <strong>Если вы хотите отправить небольшую сумму и ваш кошелёк поддерживает POS-режим</strong>, используйте эту ссылку (скопируйте и вставьте в кошелёк, если он поддерживает LNURL):
+        </p>
+        <div class="address-box small">
+          <img src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/refs/heads/main/binginPOS.png"
+               alt="QR-код POS-ссылки Bringin для микроплатежей" />
+          <div class="addr-content">
+            <code>https://bringin.xyz/.well-known/lnurlp/namen1os?pos=true</code>
+            <button type="button" class="copy-btn" data-copy="https://bringin.xyz/.well-known/lnurlp/namen1os?pos=true">Копировать</button>
+          </div>
+        </div>
+
+        <p class="method-note">
+          <strong>Как это работает:</strong><br />
+          • Внутри Bringin POS-режим снижает минимальную сумму с ~22 000 сатоши (стандарт) до <strong>20 сатоши</strong>.<br />
+          • Но ваш кошелёк должен уметь обрабатывать эту POS-ссылку или вручную включать режим микроплатежей.<br />
+          • Если после вставки ссылки кошелёк выдаёт ошибку — значит, он не поддерживает POS-режим. В этом случае используйте <strong>Wallet of Satoshi</strong> (блок 1) или отправьте сумму от 20 € через стандартный Bringin (блок 2).
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== Футер ===== -->
+  <footer class="site-footer">
+    <p>Спасибо за любую поддержку — деньгами, отзывом или сообщением об ошибке.</p>
+    <p>© Poker Luck Analyzer</p>
+  </footer>
+
+  <!-- ===== Скрипт для кнопок «Копировать» ===== -->
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        var done = function () {
+          var original = 'Копировать';
+          btn.textContent = '✓ Скопировано';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text); done();
+          });
+        } else {
+          fallbackCopy(text); done();
+        }
+      });
+    });
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
