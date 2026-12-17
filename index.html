@@ -339,8 +339,9 @@
   translate.language.setLocal('russian');
   translate.service.use('client.edge');
   translate.listener.start();
+  translate.setAutoDiscriminateLocalLanguage();
   translate.execute();
-  translate.select(); // <-- вот эта строка обязательна
+  translate.select();
 </script>
 </body>
 </html>
