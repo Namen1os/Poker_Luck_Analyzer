@@ -5,7 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poker Luck Analyzer — поддержать проект</title>
   <meta name="description" content="Добровольная поддержка бесплатной программы Poker Luck Analyzer. Приём донатов через Bitcoin Lightning Network." />
-  <style>
+  <style>  
+    /* ===== Переключатель языка ===== */
+    .lang-switcher-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.9rem 1.25rem;
+      background: #f5f5f7;
+      border-bottom: 1px solid #e5e5e7;
+    }
+    .lang-switcher {
+      min-width: 200px;
+    }
+    /* Стилизация встроенного select, который создаёт translate.js */
+    .lang-switcher select {
+      width: 100%;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.9rem;
+      color: #1d1d1f;
+      cursor: pointer;
+    }
+    .lang-switcher select:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }	  
+  
+  
+  
+  
     /* ===== Базовые стили ===== */
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -174,7 +205,10 @@
     <h1>Poker Luck Analyzer</h1>
     <p>Бесплатная программа для анализа игры. Поддержите разработку добровольным взносом.</p>
   </header>
-
+  <!-- ===== Переключатель языка ===== -->
+  <div class="lang-switcher-wrap">
+    <div id="translate" class="lang-switcher"></div>
+  </div>
   <!-- ===== Основной контент ===== -->
   <main class="container">
 
@@ -300,5 +334,13 @@
       document.body.removeChild(ta);
     }
   </script>
+<script src="https://res.zvo.cn/translate/translate.js"></script>
+<script>
+  translate.language.setLocal('russian');
+  translate.service.use('client.edge');
+  translate.listener.start();
+  translate.execute();
+  translate.select(); // <-- вот эта строка обязательна
+</script>
 </body>
 </html>
