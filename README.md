@@ -1,146 +1,137 @@
-# 📊 Poker Luck Analyzer (Анализатор покерной удачи)
+# 📊 Poker Luck Analyzer
 
-**Poker Luck Analyzer** — инструмент для математического анализа карточной удачи в покере. Узнайте, где вам везло с картами, а где — нет, и сколько в вашем результате удачи, а сколько — умения.
+**Poker Luck Analyzer** is a tool for mathematical analysis of card luck in poker. Find out where you got lucky with the cards and where you didn't, and how much of your result is luck and how much is skill.
 
-🔒 *Программа работает полностью оффлайн: ваша история рук и данные никуда не передаются!*
----
+## 🔒 The program works completely offline: your hand histories and data are never sent anywhere!
 
-## 📸 Скриншоты
+## 📸 Screenshots
 
 <details>
-<summary>Нажми, чтобы раскрыть</summary>
+<summary>Click to expand</summary>
 <img width="1282" height="872" alt="Demo1" src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/main/1.png" />
 -
 <img width="1248" height="612" alt="Demo2" src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/main/2.png" />
 -
-<img width="1248" height="612" alt="Demo2" src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/main/3.png" />
+<img width="1248" height="612" alt="Demo3" src="https://raw.githubusercontent.com/Namen1os/Poker_Luck_Analyzer/main/3.png" />
 </details>
----
-
-## 🚀 О программе
-
-Стандартные графики в трекерах выставляют лишь общий показатель «All-in EV», упуская из виду:
-- Удачу получения карманных карт на префлопе относительно возможного среднего.
-- Насколько карты борда подошли под вашу карманную пару относительно среднего из случайных значений.
-- Насколько хорошо карты борда подошли вам относительно известных карт оппонентов.
-
-**Poker Luck Analyzer** решает эту задачу. Он обрабатывает истории рук с ключевых покер-румов и строит наглядную математическую модель везения по каждой улице раздачи как в процентах силы руки (п.п.), так и в сгенерированном доходе/убытке в больших блайндах (BB).
----
-
-## 📥 Как скачать и запустить
-
-1. Перейдите на главную страницу проекта **https://github.com/Namen1os/Poker_Luck_Analyzer**.
-2. В разделе **Releases** нажмите на `PokerLuckAnalyzer.zip`.
-3. Распакуйте архив `.zip` в любую удобную для вас папку и запустите исполняемый файл.
-
-> ⚠️ **Примечание:** Ссылка на VIRUSTOTAL https://www.virustotal.com/gui/file/94e052e9b140b61212d86025227c1f6e9648d0dac9e7e82642defe6869f0ca62?nocache=1, где ясно видно, что программа не одержит вредоносного или опасного кода.
-Если Windows SmartScreen выдаёт предупреждение при запуске, нажмите *«Подробнее»* -> *«Выполнить в любом случае»* (так происходит, если у программы нет платного цифрового сертификата разработчика).
-
 
 ---
 
-## 📊 Математическая модель и алгоритмы
+## 🚀 About
+
+Standard tracker graphs show only a general "All-in EV" figure and miss the following:
+
+- The luck of the hole cards you were dealt preflop, compared with the expected average.
+- How well the board connects with your pocket pair, compared with the expected random outcome.
+- How well the board connects with your hole cards relative to your opponents' known cards.
+
+**Poker Luck Analyzer solves this problem.** It processes hand histories from the major poker rooms and builds a clear mathematical model of luck for each street of a hand, both in hand-strength percentage points (pp) and in modeled profit/loss in big blinds (BB).
+
+## 📥 Download and Run
+
+1. Go to the project's main page: **https://github.com/Namen1os/Poker_Luck_Analyzer**.
+2. In the **Releases** section, click `PokerLuckAnalyzer.zip`.
+3. Extract the `.zip` archive to any folder you like and run the executable file.
+
+> ⚠️ **Note:** Here is the [VirusTotal report](https://www.virustotal.com/gui/file/94e052e9b140b61212d86025227c1f6e9648d0dac9e7e82642defe6869f0ca62?nocache=1), which clearly shows that the program contains no malicious or dangerous code. If Windows SmartScreen shows a warning on launch, click *"More info"* -> *"Run anyway"*. This happens because the program has no paid developer code-signing certificate.
+
+## 📊 Mathematical Model and Algorithms
+
 <details>
-<summary>Нажми, чтобы раскрыть</summary>
+<summary>Click to expand</summary>
 
-### 1. Двухуровневая система анализа (Вкладки)
+### 1. Two-level analysis (tabs)
 
-* **Вкладка 1: Удача без учёта карт оппонентов**  
-  Оценивает чистую удачу выпадающих карт борда и силу карманных карт относительно канонического распределения:
-  - **Префлоп**: Сравнение с теоретической таблицей `169` канонических рук Hold'em (`0.09945` сигма).
-  - **Флоп**: Точный перебор `20 000` Монте-Карло сценариев борда.
-  - **Тёрн**: Комбинаторный расчёт по `45 540` возможным ранаутам.
-  - **Ривер**: Полный комбинаторный перебор 990 возможных комбинаций карт оппонента ($C_{45}^2$).
+- **Tab 1: Luck without taking opponents' cards into account**
+  Evaluates the pure luck of the board cards and the strength of the hole cards relative to the canonical distribution:
+  - **Preflop**: comparison with the theoretical table of the `169` canonical Hold'em hands (`0.09945` sigma).
+  - **Flop**: Monte Carlo simulation over `20,000` board runouts.
+  - **Turn**: combinatorial calculation over `45,540` possible runouts.
+  - **River**: full combinatorial enumeration of 990 possible opponent hand combinations ($C_{45}^2$).
 
-* **Вкладка 2: Удача против карт оппонентов (Showdown)**  
-  Запускается для раздач с открытыми картами соперников на вскрытии:
-  - Проводится `5 000` симуляций Монте-Карло на каждую раздачу против фактических карт соперников с учётом сброшенных ("мёртвых") карт.
-  - Позволяет оценить «кулеры» и реализацию эквити на шоудауне.
+- **Tab 2: Luck against opponents' cards (Showdown)**
+  Runs for hands where the opponents' cards are revealed at showdown:
+  - Runs `5,000` Monte Carlo simulations per hand against the opponents' actual cards, taking folded ("dead") cards into account.
+  - Lets you evaluate "coolers" and equity realization at showdown.
 
-### 2. Единицы измерения
+### 2. Units of measurement
 
-* **Процентные пункты (п.п. / %)**: Чистое математическое отклонение выпадающих карт от ожидания.
-* **Большие блайнды (BB)**: Взвешенное значение, учитывающее размер банка на момент совершения ставок на конкретной улице.
+- **Percentage points (pp / %)**: the pure mathematical deviation of the cards dealt from the expectation.
+- **Big blinds (BB)**: a weighted value that takes into account the pot size at the moment of betting on a particular street.
 
-### 3. Статистическая достоверность и Z-Score
+### 3. Statistical reliability and Z-Score
 
-Для каждой улицы рассчитываются:
-* **Z-Score** и математическое отклонение.
-* **95% Доверительный интервал** (визуализируется в виде полупрозрачной серой полосы с боковыми засечками на шкале), показывающий диапазон естественных статистических колебаний для текущего размера выборки рук.
+For each street, the following are calculated:
+
+- **Z-Score** and the mathematical deviation.
+- **95% confidence interval** (shown as a semi-transparent gray band with side ticks on the scale), which displays the range of natural statistical fluctuation for the current hand sample size.
+
 </details>
----
-
-## 🖥️ Возможности и Интерфейс
-
-* **Удобный экспорт результатов**:
-  * 💾 **Сохранить PNG** — Экспорт высокого разрешения с автоматическим подгоном высоты изображения под содержимое.
-  * 🖼 **Скопировать картинку** — Моментальный снимок графического отчёта в буфер обмена с визуальным подтверждением `✓`.
-  * 📝 **Скопировать текст** — Структурированный отчёт с правильным порядком колонок (`Улица | Раздач | Отклонение | Вывод`) для публикации в блогах и чатах.
-* **Сканер папок и фильтрация**:
-  * Автоматический поиск папок с историями рук через конфигурационный файл `ИсторияРук.ini`.
-  * Гибкий диалог фильтрации раздач по датам, типу игры, нику Hero и лимитам.
 
 ---
 
-## 🌐 Поддерживаемые Румы и Статус Поддержки
+## 🖥️ Features and Interface
 
-На данный момент алгоритмы анализа прошли полный цикл калибровки для **PokerStars** и экспортов трекеров. Поддержка остальных покер-румов находится в стадии **активного развития и бета-тестирования** (глубина анализа и количество распознаваемых улиц может различаться в зависимости от дисциплины).
+- **Convenient export of results**:
+  - 💾 **Save PNG**: high-resolution export, with the image height automatically fitted to the content.
+  - 🖼 **Copy image**: an instant snapshot of the graphical report to the clipboard, with a `✓` confirmation.
+  - 📝 **Copy text**: a structured report with the correct column order (`Street | Hands | Deviation | Conclusion`) for posting in blogs and chats.
+- **Folder scanner and filtering**:
+  - Automatic search for hand history folders via the `ИсторияРук.ini` configuration file.
+  - A flexible dialog for filtering hands by date, game type, Hero nickname and limits.
 
-| Покер-рум / Источник | Статус | Описание поддержки |
-| :--- | :---: | :--- |
-| **PokerStars** | 🟢 **Full Support** | Полный математический расчёт всех улиц (Preflop, Flop, Turn, River, Showdown). |
-| **HM3 / H2N** (Архивы) | 🟢 **Full Support** | Полная поддержка экспортированных историй раздач. |
-| **GGPoker / Natural8** | 🟡 **Beta** | Анализ префлопа и ключевых улиц (активно дорабатывается). |
-| **888poker, Winamax, party, WPN, iPoker** | 🟡 **Beta** | Первичная поддержка (находится в процессе расширения). |
+## 🌐 Supported Poker Rooms and Support Status
 
-### 🤝 Помощь в развитии парсеров (Hand History)
+The analysis algorithms have currently gone through a full calibration cycle for **PokerStars** and tracker exports. Support for other poker rooms is under **active development and beta testing** (the depth of analysis and the number of recognized streets may vary by game variant).
 
-Форматы записи историй рук у разных румов периодически меняются. Если при анализе раздач из вашего покер-рума программа пропускает отдельные улицы или руки:
+| Poker room / Source | Status | Support details |
+|--|--|--|
+| **PokerStars** | 🟢 **Full support** | Full mathematical calculation of all streets (Preflop, Flop, Turn, River, Showdown). |
+| **HM3 / H2N** (archives) | 🟢 **Full support** | Full support for exported hand histories. |
+| **GGPoker / Natural8** | 🟡 **Beta** | Analysis of preflop and key streets (being actively improved). |
+| **888poker, Winamax, Party, WPN, iPoker** | 🟡 **Beta** | Initial support (being expanded). |
 
-1. **Присылайте примеры файлов историй рук (`.txt` / `.log`)**.
-2. 🔒 **Приватность**: Вы можете отредактировать файл в любом текстовом редакторе и **изменить ваш никнейм** (например, заменить на `Hero` или `Player1`) — для доработки алгоритма важна только структура раздачи.
-3. 📩 **Куда отправлять**: Создайте тему в [GitHub Issues] https://github.com/Namen1os/Poker_Luck_Analyzer/issues.
+### 🤝 Help Improve the Hand History Parsers
 
-*Ваши примеры раздач помогут добавить полноценный расчёт всех улиц для вашего рума в ближайших обновлениях!*
+Hand history formats change from time to time in different poker rooms. If the program skips individual streets or hands when analyzing hands from your poker room:
 
+1. **Send examples of hand history files (`.txt` / `.log`).**
+2. 🔒 **Privacy**: you can edit the file in any text editor and **change your nickname** (for example, to `Hero` or `Player1`). Only the structure of the hand matters for improving the algorithm.
+3. 📩 **Where to send them**: open an issue on [GitHub Issues](https://github.com/Namen1os/Poker_Luck_Analyzer/issues).
 
-### Локализация
-Приложение полностью переведено на 7 языков с автоматическим или ручным выбором:
-* 🇷🇺 Русский (`RU`)
-* 🇬🇧 Английский (`EN`)
-* 🇺🇦 Украинский (`UA`)
-* 🇩🇪 Немецкий (`DE`)
-* 🇪🇸 Испанский (`ES`)
-* 🇫🇷 Французский (`FR`)
-* 🇵🇹 Португальский (`PT`)
+*Your example hands will help add full calculation of all streets for your poker room in upcoming updates!*
 
----
+### Localization
 
-## 💻 Системные требования и Запуск
+The application is fully translated into 7 languages, with automatic or manual selection:
 
-### Требования
-* **ОС**: Windows 10 / Windows 11 (64-bit).
-* **Платформа**: .NET 10.0 (при использовании портативного Self-Contained релиза установка .NET не требуется).
+- 🇷🇺 Russian (`RU`)
+- 🇬🇧 English (`EN`)
+- 🇺🇦 Ukrainian (`UA`)
+- 🇩🇪 German (`DE`)
+- 🇪🇸 Spanish (`ES`)
+- 🇫🇷 French (`FR`)
+- 🇵🇹 Portuguese (`PT`)
 
-## ⚡ Поддержка автора и Благодарность
+## 💻 System Requirements
 
-Проект создаётся и развивается на энтузиазме. Если **Poker Luck Analyzer** помогает вам анализировать игру и экономить время, вы можете поддержать разработку:
+- **OS**: Windows 10 / Windows 11 (64-bit).
+- **Platform**: .NET 10.0 (no .NET installation is needed with the portable self-contained release).
 
-* ⚡ **Bitcoin Lightning Network (Wallet of Satoshi)**:  
-  `puzzledlumber565@walletofsatoshi.com`
-* 🌐 **Страница с другими вариантами для пожертвований**:
-https://namen1os.github.io/Poker_Luck_Analyzer/index.html
+## ⚡ Support the Author
 
-* ⭐ Поставьте **Star** проекту на GitHub и делитесь отчётами с коллегами по игре!
+The project is created and developed out of enthusiasm. If **Poker Luck Analyzer** helps you analyze your play and saves you time, you can support the development:
 
----
+- ⚡ **Bitcoin Lightning Network (Wallet of Satoshi)**: `puzzledlumber565@walletofsatoshi.com`
+- 🌐 **Page with other donation options**: https://namen1os.github.io/Poker_Luck_Analyzer/index.html
+- ⭐ Give the project a **Star** on GitHub and share your reports with fellow players!
 
-## 🔒 Приватность и Безопасность
+## 🔒 Privacy and Security
 
-Приложение **Poker Luck Analyzer** разработано по принципу **Privacy-First**:
-* Не содержит сетевых модулей отправки статистики.
-* Не требует регистрации.
-* Все вычисления выполняются исключительно локально на вашем компьютере. Ваши истории рук и никнеймы никогда не покидают устройство.\*
+**Poker Luck Analyzer** is built on a **privacy-first** principle:
 
-  \*Если вы хотите, чтобы ваш ник отображался при экспорте картинок или текста, измените значение *ShowRealNickname* в секции *[Settings]* файла *LuckAnalyzer.ini* на **true**.
----
+- It contains no network modules for sending statistics.
+- It requires no registration.
+- All calculations are performed locally on your computer. Your hand histories and nicknames never leave your device.*
+
+\* If you want your nickname to appear when exporting images or text, set the *ShowRealNickname* value in the *[Settings]* section of the *LuckAnalyzer.ini* file to **true**.
